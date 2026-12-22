@@ -1,0 +1,22 @@
+name: Tests
+
+on:
+  push:
+    paths: ["scripts/**", "tests/**", "assets/**", "index.html", "README.md", ".github/workflows/tests.yml"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Unit tests and page/data contract
+        run: python -m unittest discover -s tests -v
+      - name: Every chart and table draws in headless Chrome, for every range
+        run: python scripts/check_render.py

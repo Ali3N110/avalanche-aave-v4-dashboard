@@ -1,0 +1,78 @@
+name: Refresh data
+
+on:
+  schedule:
+    - cron: "43 1 * * *"   # 01:43 UTC daily, after the previous UTC day has closed and been indexed
+    - cron: "17 6 * * *"   # second try for days when a source was down or rate limited; commits nothing if the data is current
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest tests.test_pipeline -v
+
+      - name: Build and validate data
+        id: build
+        run: |
+          set +e
+          python -u scripts/build_data.py
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      # New data is published only if the page can still read and draw all of it.
+      # On failure the data folder is reset, so the last good data stays live and the page says so.
+      - name: Check the page against the new data
+        id: page
+        if: steps.build.outputs.code == '0'
+        run: |
+          set +e
+          python -m unittest tests.test_frontend_contract -v && python scripts/check_render.py
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ $code -ne 0 ]; then
+            git checkout -- data && git clean -fdq data
+            python - <<'EOF'
+          import json, datetime
+          p = "data/health.json"
+          h = json.load(open(p))
+          h.update(status="failed", checked_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+                   error="the page could not read or draw the new data")
+          json.dump(h, open(p, "w"), indent=1)
+          EOF
+          fi
+          exit 0
+
+      - name: Commit only when something changed
+        run: |
+          git config user.name "aave-v4-dashboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "data: refresh $(date -u +%Y-%m-%d) (exit ${{ steps.build.outputs.code }})"
+            git push
+          fi
+
+      - name: Fail the run if anything was not published
+        if: steps.build.outputs.code != '0' || steps.page.outputs.code != '0'
+        run: |
+          echo "::error::Build exit ${{ steps.build.outputs.code }}, page check exit ${{ steps.page.outputs.code }}. The last good data stays live. See data/health.json and data/validation_failed.json."
+          exit 1
