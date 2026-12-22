@@ -301,6 +301,12 @@
       .then(() => fetch('data/health.json', { cache: 'no-cache' })).then(r => r.ok ? r.json() : null).then(health).catch(() => health(null));
     $$('section.sec[data-files]').forEach(section);
     load('validation').then(checks).catch(e => { $('#checks').textContent = 'Could not load the validation report: ' + e.message; });
+    // A link such as #risk: sections above it grow while they load, so hold the target in place until the reader moves.
+    const goal = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (goal && 'ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => goal.scrollIntoView()), stop = () => ro.disconnect();
+      ro.observe($('main')); ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => window.addEventListener(e, stop, { once: true, passive: true })); setTimeout(stop, 8000);
+    }
     let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { for (const [id, r] of charts) if (r.u) r.u.setSize({ width: r.plot.clientWidth, height: height(CHARTS[id]) }); }, 150); });
     if ('IntersectionObserver' in window) {
       const nav = $$('.nav a'), so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) nav.forEach(a => { if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }), { rootMargin: '-40% 0px -55% 0px' });
