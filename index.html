@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aave V4 on Avalanche: Growth, Concentration and Risk</title>
+<meta name="description" content="How much of Aave V4's growth on Avalanche is broad adoption, and how much is a few large positions? Daily data on deposits, debt, concentration, the USDe loop, caps and risk, read from the contracts.">
+<meta name="theme-color" content="#0e0d10">
+<link rel="canonical" href="https://ali3n110.github.io/avalanche-aave-v4-dashboard/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aave V4 on Avalanche: Growth, Concentration and Risk">
+<meta property="og:description" content="Broad adoption or a few large positions? Daily data read from the contracts.">
+<meta property="og:url" content="https://ali3n110.github.io/avalanche-aave-v4-dashboard/">
+<meta property="og:image" content="https://ali3n110.github.io/avalanche-aave-v4-dashboard/assets/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@0x_Ali3N">
+<meta name="twitter:title" content="Aave V4 on Avalanche: Growth, Concentration and Risk">
+<meta name="twitter:description" content="Broad adoption or a few large positions? Daily data read from the contracts.">
+<meta name="twitter:image" content="https://ali3n110.github.io/avalanche-aave-v4-dashboard/assets/og.png?v=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="data/overview.json" as="fetch" crossorigin>
+<link rel="preload" href="data/meta.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/uPlot.min.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#overview"><img src="assets/favicon.svg" width="24" height="24" alt=""><span>Aave V4 on Avalanche</span></a>
+    <div class="status">
+      <span id="health" class="pill" role="status">Loading data</span>
+      <button id="theme" class="icon-btn" type="button" aria-label="Switch theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <nav class="wrap nav" aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#split">Who drives it</a><a href="#growth">Growth</a><a href="#concentration">Concentration</a><a href="#usde">USDe loop</a><a href="#caps">Caps</a><a href="#risk">Risk</a><a href="#rates">Rates</a><a href="#activity">Activity</a><a href="#context">Context</a><a href="#method">Methodology</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <section id="overview" aria-labelledby="h-overview">
+    <p id="stale" class="stale" role="alert" hidden></p>
+    <h1 id="h-overview">How much of Aave V4's growth on Avalanche is broad adoption?</h1>
+    <div class="answer">
+      <div class="answer-t">
+        <p id="verdict" class="verdict">Loading</p>
+        <p id="sentence" class="sentence"></p>
+        <p class="note">Data through <time id="through">...</time>, end of day UTC. Updated <span id="updated">...</span> UTC. The unfinished day is left out.</p>
+      </div>
+      <div id="now" class="now"></div>
+    </div>
+    <div id="kpis" class="kpis"></div>
+    <div class="two">
+      <ul id="findings" class="findings" aria-label="Findings"></ul>
+      <div id="drivers" class="card drivers"></div>
+    </div>
+    <p class="note gross">Deposits are gross. A wallet that supplies USDe, borrows USDT, buys more USDe and supplies it again adds to deposits every time, so deposits are not the same as net new money.</p>
+  </section>
+
+  <div class="controls" role="group" aria-label="Chart range">
+    <div class="seg" role="radiogroup" aria-label="Time range" id="range">
+      <button type="button" role="radio" data-v="7">7D</button><button type="button" role="radio" data-v="30">30D</button><button type="button" role="radio" data-v="90">90D</button><button type="button" role="radio" data-v="0">All</button>
+    </div>
+    <span class="note">Applies to every chart below. Aave V4 launched here in July 2026.</span>
+  </div>
+
+  <section id="split" class="sec" data-files="split" aria-labelledby="h-split">
+    <h2 id="h-split">Who drives it</h2>
+    <div class="grid"><div data-chart="split_dep"></div><div data-chart="split_debt"></div></div>
+  </section>
+
+  <section id="growth" class="sec" data-files="growth,tokens" aria-labelledby="h-growth">
+    <h2 id="h-growth">Growth</h2>
+    <div class="grid"><div data-chart="deposits"></div><div data-chart="borrows"></div><div data-chart="tokens"></div></div>
+  </section>
+
+  <section id="concentration" class="sec" data-files="concentration,positions" aria-labelledby="h-concentration">
+    <h2 id="h-concentration">Concentration</h2>
+    <div class="grid"><div data-chart="conc_dep"></div><div data-chart="conc_debt"></div><div id="t-positions" class="wide"></div><div id="t-reserves" class="wide"></div><div data-chart="positions"></div></div>
+  </section>
+
+  <section id="usde" class="sec" data-files="usde" aria-labelledby="h-usde">
+    <h2 id="h-usde">The USDe loop</h2>
+    <p class="prose">USDe can be supplied as collateral in the Ethena Ecosystem spoke to borrow USDT, USAT or USDC. Borrowed dollars can buy more USDe and be supplied again.</p>
+    <div class="grid"><div data-chart="usde_supply"></div><div data-chart="usde_share"></div><div data-chart="loop_debt"></div><div data-chart="stables"></div></div>
+  </section>
+
+  <section id="caps" class="sec" data-files="caps" aria-labelledby="h-caps">
+    <h2 id="h-caps">Caps</h2>
+    <p class="prose">Aave governance limits how much of each asset a spoke can supply to and borrow from the hub.</p>
+    <div class="grid"><div data-chart="cap_history"></div><div id="t-caps" class="wide"></div><div id="t-changes" class="wide"></div></div>
+  </section>
+
+  <section id="risk" class="sec" data-files="risk" aria-labelledby="h-risk">
+    <h2 id="h-risk">Risk</h2>
+    <div class="grid"><div data-chart="hf_a"></div><div data-chart="band_hist"></div>
+      <div id="t-bands"></div><div id="t-liquidity"></div>
+      <div class="wide"><div id="t-stress"></div><p id="oracle" class="callout"></p></div></div>
+  </section>
+
+  <section id="rates" class="sec" data-files="rates" aria-labelledby="h-rates">
+    <h2 id="h-rates">Rates</h2>
+    <div class="grid"><div data-chart="supply_apy"></div><div data-chart="borrow_apy"></div><div data-chart="incentives"></div><div id="t-rates" class="wide"></div></div>
+  </section>
+
+  <section id="activity" class="sec" data-files="activity" aria-labelledby="h-activity">
+    <h2 id="h-activity">Activity</h2>
+    <div class="grid"><div data-chart="flow_supply"></div><div data-chart="flow_borrow"></div><div data-chart="users"></div><div data-chart="liquidations"></div></div>
+  </section>
+
+  <section id="context" class="sec" data-files="context" aria-labelledby="h-context">
+    <h2 id="h-context">Context</h2>
+    <div class="grid"><div data-chart="v3v4_dep"></div><div data-chart="v3v4_bor"></div><div data-chart="pay"></div></div>
+  </section>
+
+  <section id="method" class="sec" aria-labelledby="h-method">
+    <h2 id="h-method">Methodology and data checks</h2>
+    <div class="prose">
+      <p>A job runs once a day. It reads the contracts at the last block before midnight UTC, rebuilds every user's position from events, compares the results with a second path, and publishes only if every required check passes. If one fails, the page keeps the last good data and says so. Each chart has its own method note.</p>
+      <h3>How it is measured</h3>
+      <ul>
+        <li><b>All users.</b> Every supply, withdraw, borrow, repay, liquidation and share transfer since launch is replayed. The sum of all users must equal each reserve's total shares exactly, on every day, and each open position must equal what the contract returns.</li>
+        <li><b>All spokes.</b> The hub also lends through ERC-4626 share tokens (Wrapped Aave Core) that Aave's spoke list leaves out. They are included here as tokenized deposits.</li>
+        <li><b>Prices.</b> Every USD figure uses the price Aave's own oracle returned at that block. Aave prices USDe with a capped USDT/USD feed, and USAT at a fixed $1.</li>
+        <li><b>The largest positions.</b> They are found again on every run. "Largest borrower" is the address with the most debt. "Next largest supplier" is the address with the most deposits after it. Protocol contracts are kept apart.</li>
+        <li><b>The headline.</b> It looks at the last 90 days. "Not broad growth so far" means everyone else brought less than 10% of the increase, "partly" means 10% to 50%, "mostly" means more than half.</li>
+        <li><b>Risk.</b> Health factors come from the contract and are recomputed from each account's assets, prices and collateral factors.</li>
+      </ul>
+      <h3>Known gaps</h3>
+      <ul>
+        <li>Wallet owners are unknown. An address is not a person, and one owner can use several addresses.</li>
+        <li>Whether the two largest wallets are linked is not known. No direct USDT or USDe transfer between them was found up to December 22, 2026. Indirect routes were not checked.</li>
+        <li>Incentive rates, the stablecoin total and the Ethena Pay balance each have a single source.</li>
+        <li>End-of-day readings can miss moves within a day.</li>
+        <li>DefiLlama's Aave V4 total is much lower because its adapter leaves out the two largest wallets and does not count borrows, so it is not used as a check here.</li>
+        <li>Price scenarios are simple what-ifs. They ignore liquidity, liquidation bonuses and any reaction by users.</li>
+      </ul>
+      <p>Code and data: <a href="https://github.com/Ali3N110/avalanche-aave-v4-dashboard">github.com/Ali3N110/avalanche-aave-v4-dashboard</a>. Built by <a href="https://x.com/0x_Ali3N">Ali3N</a>. Not affiliated with Aave or Ethena. Not financial advice.</p>
+    </div>
+    <div id="checks"></div>
+  </section>
+</main>
+<footer class="wrap foot">Sources: Aave V4 and V3 contracts on Avalanche C-Chain (public RPC), Routescan event logs, Aave API, DefiLlama.</footer>
+<script src="assets/uPlot.iife.min.js" defer></script>
+<script src="assets/charts.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
