@@ -9,6 +9,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,6 +33,11 @@ def post(url, body, tries=7):
             if "error" not in j and not j.get("errors"):
                 return j
             last = j
+        except urllib.error.HTTPError as e:
+            wait = e.headers.get("Retry-After", "")
+            if e.code == 429 and wait.isdigit() and int(wait) > 60:
+                raise SystemExit(f"{url}: rate limited, the server asks to wait {wait} s") from None
+            last = e
         except Exception as e:  # noqa: BLE001
             last = e
         time.sleep(1 + 2 * i)
