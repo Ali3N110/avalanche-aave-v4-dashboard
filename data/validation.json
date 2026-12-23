@@ -1,8 +1,8 @@
 {
- "last_complete_day": "2026-12-21",
+ "last_complete_day": "2026-12-22",
  "summary": {
-  "pass": 37,
-  "warn": 3,
+  "pass": 38,
+  "warn": 2,
   "fail": 0
  },
  "checks": [
@@ -16,13 +16,13 @@
    "id": "state_complete",
    "name": "Contract state read at the end of every UTC day since 2026-07-15",
    "status": "pass",
-   "detail": "160 days, missing=[]"
+   "detail": "161 days, missing=[]"
   },
   {
    "id": "state_fresh",
    "name": "Each day is read within two minutes of its end, and the last finished day is present",
    "status": "pass",
-   "detail": "block 103753517, late=[]"
+   "detail": "block 103844008, late=[]"
   },
   {
    "id": "prices",
@@ -38,7 +38,7 @@
   },
   {
    "id": "spokes_vs_hub",
-   "name": "Sum of all spokes equals the hub for every asset, deposits and debt, on all 160 days (gap below $1)",
+   "name": "Sum of all spokes equals the hub for every asset, deposits and debt, on all 161 days (gap below $1)",
    "status": "pass",
    "detail": "largest gap $0.0597, BTC.b 2026-09-21: 0.000001 tokens"
   },
@@ -80,13 +80,13 @@
   },
   {
    "id": "users_vs_reserves",
-   "name": "Shares of all users, rebuilt from events, equal each reserve's total shares on all 160 days (exact)",
+   "name": "Shares of all users, rebuilt from events, equal each reserve's total shares on all 161 days (exact)",
    "status": "pass",
-   "detail": "2301 reserve-days compared, 1631 addresses ever, mismatches=[]"
+   "detail": "2318 reserve-days compared, 1651 addresses ever, mismatches=[]"
   },
   {
    "id": "debts_vs_reserves",
-   "name": "Debt of all users equals each reserve's total debt on all 160 days (gap below $1)",
+   "name": "Debt of all users equals each reserve's total debt on all 161 days (gap below $1)",
    "status": "pass",
    "detail": "largest gap $0.003071, Main BTC.b 2026-09-13"
   },
@@ -94,7 +94,7 @@
    "id": "users_vs_hub",
    "name": "Deposits of all addresses together vs the hub's own total, every day",
    "status": "pass",
-   "days": 160,
+   "days": 161,
    "missing_days": 0,
    "days_over_tolerance": 0,
    "tolerance_pct": 0.01,
@@ -111,7 +111,7 @@
    "id": "users_vs_positions",
    "name": "Shares rebuilt from events equal getUserPosition for every open position (exact)",
    "status": "pass",
-   "detail": "1622 positions compared, mismatches=[]"
+   "detail": "1656 positions compared, mismatches=[]"
   },
   {
    "id": "deposits_everyone_else_nonneg",
@@ -129,7 +129,7 @@
    "id": "usde_hub",
    "name": "USDe held by the hub (token balance) vs USDe deposits in hub accounting, since the first $100K",
    "status": "pass",
-   "days": 56,
+   "days": 57,
    "missing_days": 0,
    "days_over_tolerance": 0,
    "tolerance_pct": 0.01,
@@ -150,11 +150,11 @@
   },
   {
    "id": "usde_llama",
-   "name": "USDe supply on Avalanche: token contract at the end of 2026-12-21 vs DefiLlama's daily point (known to lag, logged only)",
+   "name": "USDe supply on Avalanche: token contract at the end of 2026-12-22 vs DefiLlama's daily point (known to lag, logged only)",
    "status": "warn",
-   "a": 243437497.818429,
-   "b": 226140224.0,
-   "diff_pct": 7.1054,
+   "a": 297868942.99337196,
+   "b": 243237797.0,
+   "diff_pct": 18.3407,
    "tolerance_pct": 5.0
   },
   {
@@ -167,13 +167,13 @@
    "id": "health_factor",
    "name": "Health factors recomputed from each account's assets, prices and collateral factors vs the contract (debts of $1 or more, tolerance 0.1%)",
    "status": "pass",
-   "detail": "337 accounts, largest difference 0.0018%"
+   "detail": "342 accounts, largest difference 0.0018%"
   },
   {
    "id": "supply_apy",
    "name": "Base supply APY computed from contract state vs the Aave API, last 30 days, every asset (tolerance 0.1 percentage points)",
    "status": "pass",
-   "detail": "254 asset-days, largest gap 0.0000 pp, EURC 2026-12-03"
+   "detail": "255 asset-days, largest gap 0.0000 pp, EURC 2026-12-03"
   },
   {
    "id": "pay_days",
@@ -183,20 +183,20 @@
   },
   {
    "id": "v3_deposits",
-   "name": "Aave V3 deposits: contracts at the end of 2026-12-21 vs the live V3 API (different times, logged only)",
+   "name": "Aave V3 deposits: contracts at the end of 2026-12-22 vs the live V3 API (different times, logged only)",
    "status": "pass",
-   "a": 271449189.71,
-   "b": 268371587.41042796,
-   "diff_pct": 1.1338,
+   "a": 279401270.33,
+   "b": 276246568.70203704,
+   "diff_pct": 1.1291,
    "tolerance_pct": 5.0
   },
   {
    "id": "v3_borrows",
-   "name": "Aave V3 borrows: contracts at the end of 2026-12-21 vs the live V3 API (different times, logged only)",
+   "name": "Aave V3 borrows: contracts at the end of 2026-12-22 vs the live V3 API (different times, logged only)",
    "status": "pass",
-   "a": 91258811.1,
-   "b": 91676310.98759793,
-   "diff_pct": 0.4554,
+   "a": 92806643.18,
+   "b": 92550249.0490628,
+   "diff_pct": 0.2763,
    "tolerance_pct": 5.0
   },
   {
@@ -260,9 +260,9 @@
    "tolerance_pct": 1.0,
    "max_diff_pct": 0.0,
    "worst_day": {
-    "date": "2026-11-22",
-    "a": 7085468.007850289,
-    "b": 7085468.0079
+    "date": "2026-12-21",
+    "a": 8159330.9875495145,
+    "b": 8159330.9875
    },
    "mean_abs_diff_pct": 0.0,
    "first_over": []
@@ -328,9 +328,9 @@
    "tolerance_pct": 1.0,
    "max_diff_pct": 0.0,
    "worst_day": {
-    "date": "2026-11-25",
-    "a": 985894.0101822955,
-    "b": 985894.015
+    "date": "2026-12-22",
+    "a": 523425.48509557167,
+    "b": 523425.4877
    },
    "mean_abs_diff_pct": 0.0,
    "first_over": []
@@ -339,7 +339,7 @@
    "id": "api_spoke_forex_debt",
    "name": "Forex spoke borrows: contracts vs the Aave API, last 30 days",
    "status": "pass",
-   "days": 17,
+   "days": 16,
    "missing_days": 0,
    "days_over_tolerance": 0,
    "tolerance_pct": 1.0,
@@ -383,24 +383,24 @@
     "a": 94849807.01540473,
     "b": 94837697.2523
    },
-   "mean_abs_diff_pct": 0.002,
+   "mean_abs_diff_pct": 0.0019,
    "first_over": []
   },
   {
    "id": "api_largest_hf",
-   "name": "Health factor of the largest borrower: contract at the end of 2026-12-21 vs the live Aave API (different times, logged only)",
-   "status": "warn",
-   "a": 1.060062,
-   "b": 1.0443500393510254,
-   "diff_pct": 1.4822,
+   "name": "Health factor of the largest borrower: contract at the end of 2026-12-22 vs the live Aave API (different times, logged only)",
+   "status": "pass",
+   "a": 1.034359,
+   "b": 1.0327145164241185,
+   "diff_pct": 0.159,
    "tolerance_pct": 1.0
   },
   {
    "id": "split_sums",
    "name": "The four groups of the headline chart add up to hub deposits",
    "status": "pass",
-   "a": 486626459.98,
-   "b": 486626459.983071,
+   "a": 594436095.4000001,
+   "b": 594436095.392041,
    "diff_pct": 0.0,
    "tolerance_pct": 0.0001
   }
