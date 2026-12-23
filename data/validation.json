@@ -186,8 +186,8 @@
    "name": "Aave V3 deposits: contracts at the end of 2026-12-22 vs the live V3 API (different times, logged only)",
    "status": "pass",
    "a": 279401270.33,
-   "b": 276246568.70203704,
-   "diff_pct": 1.1291,
+   "b": 271766241.00057936,
+   "diff_pct": 2.7326,
    "tolerance_pct": 5.0
   },
   {
@@ -195,8 +195,8 @@
    "name": "Aave V3 borrows: contracts at the end of 2026-12-22 vs the live V3 API (different times, logged only)",
    "status": "pass",
    "a": 92806643.18,
-   "b": 92550249.0490628,
-   "diff_pct": 0.2763,
+   "b": 92119829.7871926,
+   "diff_pct": 0.74,
    "tolerance_pct": 5.0
   },
   {
@@ -391,8 +391,8 @@
    "name": "Health factor of the largest borrower: contract at the end of 2026-12-22 vs the live Aave API (different times, logged only)",
    "status": "pass",
    "a": 1.034359,
-   "b": 1.0327145164241185,
-   "diff_pct": 0.159,
+   "b": 1.0254369251799096,
+   "diff_pct": 0.8626,
    "tolerance_pct": 1.0
   },
   {
